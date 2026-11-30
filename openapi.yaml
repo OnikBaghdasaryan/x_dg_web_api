@@ -82,6 +82,7 @@ tags:
   - name: Banners
   - name: FAQ
   - name: News
+  - name: Special Offers
   - name: Careers
   - name: Contact
 
@@ -206,6 +207,64 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/NewsDetail' }
+        "404":
+          $ref: '#/components/responses/NotFound'
+
+  /api/v1/special-offers:
+    get:
+      tags: [Special Offers]
+      summary: Promotional offers, in curated order
+      description: |
+        Ordered by `sequence` ascending — a deliberate arrangement, not a feed.
+        The list shape omits the body so an index page stays light; fetch
+        `/api/v1/special-offers/{id}` for the full text.
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Offset'
+        - $ref: '#/components/parameters/Lang'
+        - $ref: '#/components/parameters/OdooDatabase'
+      responses:
+        "200":
+          description: One page of offers.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageEnvelope'
+                  - type: object
+                    required: [results]
+                    properties:
+                      results:
+                        type: array
+                        items: { $ref: '#/components/schemas/SpecialOfferSummary' }
+              example:
+                count: 2
+                limit: 50
+                offset: 0
+                results:
+                  - id: 1
+                    title: 4% cashback on TicketON events
+                    short_description: Pay for event tickets in the app and earn Snappoints back.
+                    image: /web/image/dg.special.offer/1/image
+                    sequence: 10
+
+  /api/v1/special-offers/{id}:
+    get:
+      tags: [Special Offers]
+      summary: One promotional offer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, minimum: 1 }
+        - $ref: '#/components/parameters/Lang'
+        - $ref: '#/components/parameters/OdooDatabase'
+      responses:
+        "200":
+          description: The offer.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SpecialOfferDetail' }
         "404":
           $ref: '#/components/responses/NotFound'
 
@@ -598,6 +657,31 @@ components:
               type: [string, "null"]
               description: Article body as sanitized HTML.
               example: <p>For purchases made in the MY TICKETS section…</p>
+
+    SpecialOfferSummary:
+      type: object
+      required: [id, title, short_description, image, sequence]
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        short_description:
+          type: string
+          description: Plain-text teaser for the offer card.
+        image: { $ref: '#/components/schemas/ImagePath' }
+        sequence:
+          type: integer
+          description: Display order, ascending.
+
+    SpecialOfferDetail:
+      allOf:
+        - $ref: '#/components/schemas/SpecialOfferSummary'
+        - type: object
+          required: [full_description]
+          properties:
+            full_description:
+              type: [string, "null"]
+              description: Offer body as sanitized HTML.
+              example: <p>Buy tickets in the <b>MY TICKETS</b> section…</p>
 
     JobSummary:
       type: object

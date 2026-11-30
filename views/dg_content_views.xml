@@ -263,12 +263,71 @@
         <field name="view_mode">list,form</field>
     </record>
 
+
+    <!-- ============ Special Offers ============ -->
+    <record id="dg_special_offer_view_list" model="ir.ui.view">
+        <field name="name">dg.special.offer.list</field>
+        <field name="model">dg.special.offer</field>
+        <field name="arch" type="xml">
+            <list string="Special Offers">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="is_published" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="dg_special_offer_view_form" model="ir.ui.view">
+        <field name="name">dg.special.offer.form</field>
+        <field name="model">dg.special.offer</field>
+        <field name="arch" type="xml">
+            <form string="Special Offer">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Offer title"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="is_published"/>
+                        </group>
+                    </group>
+                    <separator string="Short Description"/>
+                    <div class="text-muted small mb-2">
+                        Plain text teaser shown on the offer card. Formatting here is not published.
+                    </div>
+                    <field name="short_description" nolabel="1"
+                           placeholder="One or two sentences describing the offer."/>
+
+                    <separator string="Full Description"/>
+                    <div class="text-muted small mb-2">
+                        <b>Rich text.</b> Headings, bold, links, images and lists all work and are
+                        published as HTML. Type <b>/</b> for blocks, or select text for the toolbar.
+                    </div>
+                    <field name="full_description" widget="html" nolabel="1"
+                           options="{'codeview': true}"
+                           placeholder="Write the full offer details here."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dg_special_offer_action" model="ir.actions.act_window">
+        <field name="name">Special Offers</field>
+        <field name="res_model">dg.special.offer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
     <!-- ============ Menus ============ -->
     <menuitem id="dg_content_menu_root" name="Web Content" web_icon="website,static/description/icon.png" sequence="90"
               groups="group_dg_content_editor"/>
     <menuitem id="dg_menu_banner" name="Banners" parent="dg_content_menu_root" action="dg_banner_action" sequence="10"/>
     <menuitem id="dg_menu_news" name="News" parent="dg_content_menu_root" action="dg_news_action" sequence="20"/>
     <menuitem id="dg_menu_faq" name="FAQ" parent="dg_content_menu_root" action="dg_faq_action" sequence="30"/>
+    <menuitem id="dg_menu_special_offer" name="Special Offers" parent="dg_content_menu_root"
+              action="dg_special_offer_action" sequence="40"/>
     <menuitem id="dg_menu_api_clients" name="API Clients" parent="dg_content_menu_root"
               action="dg_api_client_action" sequence="90" groups="base.group_system"/>
 </odoo>

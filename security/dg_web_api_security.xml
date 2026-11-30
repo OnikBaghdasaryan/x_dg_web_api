@@ -47,5 +47,16 @@
             <field name="perm_create" eval="False"/>
             <field name="perm_unlink" eval="False"/>
         </record>
+
+        <record id="dg_special_offer_public_rule" model="ir.rule">
+            <field name="name">Website Special Offers: public sees published only</field>
+            <field name="model_id" ref="model_dg_special_offer"/>
+            <field name="domain_force">[('is_published', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('base.group_public')), (4, ref('base.group_portal'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
     </data>
 </odoo>

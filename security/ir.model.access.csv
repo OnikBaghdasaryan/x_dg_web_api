@@ -11,4 +11,8 @@ access_dg_news_public,dg.news.public,model_dg_news,base.group_public,1,0,0,0
 access_dg_news_portal,dg.news.portal,model_dg_news,base.group_portal,1,0,0,0
 access_dg_news_user,dg.news.user,model_dg_news,base.group_user,1,0,0,0
 access_dg_news_editor,dg.news.editor,model_dg_news,group_dg_content_editor,1,1,1,1
+access_dg_special_offer_public,dg.special.offer.public,model_dg_special_offer,base.group_public,1,0,0,0
+access_dg_special_offer_portal,dg.special.offer.portal,model_dg_special_offer,base.group_portal,1,0,0,0
+access_dg_special_offer_user,dg.special.offer.user,model_dg_special_offer,base.group_user,1,0,0,0
+access_dg_special_offer_editor,dg.special.offer.editor,model_dg_special_offer,group_dg_content_editor,1,1,1,1
 access_dg_api_client_admin,dg.api.client.admin,model_dg_api_client,base.group_system,1,1,1,1

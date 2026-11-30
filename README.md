@@ -16,6 +16,8 @@ All `GET`, all unauthenticated, CORS open to any origin.
 | `/api/v1/faq` | Question and answer pairs |
 | `/api/v1/news` | Paginated article list |
 | `/api/v1/news/{id}` | One article with its body |
+| `/api/v1/special-offers` | Paginated promotional offers, curated order |
+| `/api/v1/special-offers/{id}` | One offer with its full description |
 | `/api/v1/jobs` | Paginated open positions |
 | `/api/v1/jobs/{id}` | One position with long-form content |
 | `/api/v1/departments` | Departments that currently have an open position |
@@ -35,8 +37,8 @@ from it.
 
 ## Models
 
-`dg.banner`, `dg.faq` and `dg.news` are new and editable under a **Web Content**
-menu. Careers deliberately reuse Odoo's own `hr.job`, so the record that feeds
+`dg.banner`, `dg.faq`, `dg.news` and `dg.special.offer` are new and editable
+under a **Web Content** menu. Careers deliberately reuse Odoo's own `hr.job`, so the record that feeds
 the website is the same one that collects applicants and CVs; the extra
 website-only fields are added to `hr.job` rather than duplicated elsewhere.
 

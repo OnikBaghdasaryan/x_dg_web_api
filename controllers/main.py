@@ -286,6 +286,24 @@ def _news_detail(news):
     }
 
 
+def _offer_summary(offer):
+    """Card shape. Omits the body so an index page stays light."""
+    return {
+        'id': offer.id,
+        'title': offer.name,
+        'short_description': offer.short_description,
+        'image': _image_url(offer, 'image'),
+        'sequence': offer.sequence,
+    }
+
+
+def _offer_detail(offer):
+    return {
+        **_offer_summary(offer),
+        'full_description': _html(offer.full_description),
+    }
+
+
 def _job_summary(job):
     """The shape returned by the jobs list endpoint.
 
@@ -381,6 +399,24 @@ class DgWebApi(http.Controller):
         if not article:
             return self._not_found('news article', news_id)
         return request.make_json_response(_news_detail(article))
+
+    # --------------------------------------------------------- special offers
+    @http.route('/api/v1/special-offers', **_PUBLIC)
+    @api_key_optional
+    def special_offers(self, limit=None, offset=None, lang=None, **kwargs):
+        return request.make_json_response(_paginated(
+            _model('dg.special.offer', lang), [], _offer_summary,
+            _as_int(limit, DEFAULT_LIMIT, minimum=1, maximum=MAX_LIMIT),
+            _as_int(offset, 0),
+        ))
+
+    @http.route('/api/v1/special-offers/<int:offer_id>', **_PUBLIC)
+    @api_key_optional
+    def special_offer_detail(self, offer_id, lang=None, **kwargs):
+        offer = _model('dg.special.offer', lang).search([('id', '=', offer_id)], limit=1)
+        if not offer:
+            return self._not_found('special offer', offer_id)
+        return request.make_json_response(_offer_detail(offer))
 
     # ------------------------------------------------------------------- jobs
     @http.route('/api/v1/jobs', **_PUBLIC)
